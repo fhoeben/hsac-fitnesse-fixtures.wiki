@@ -1,6 +1,4 @@
-h1. Welcome to hsac-fitnesse-fixtures!
-
-The hsac-fitnesse-fixtures project contains some Fitnesse fixture (base) classes and a baseline Fitnesse installation.
+The hsac-fitnesse-fixtures project contains some "Fitnesse":http://fitnesse.org fixture (base) classes and a baseline Fitnesse installation.
 
 The fixtures provided aim to assist in testing (SOAP) web services and web applications (using Selenium) minimizing the amount of (custom) Java code needed to define tests.
 
