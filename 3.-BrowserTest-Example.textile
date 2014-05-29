@@ -1,0 +1,71 @@
+This page shows two some wiki page content and the output it produces.
+
+
+h2. Example Slim script
+
+A sample Slim script using BrowserTest to look at places for sale.
+
+bc.. |script      |browser test                                                           |
+|open        |http://www.funda.nl                                                    |
+|enter       |Maliebaan, Utrecht|as                             |Locatie             |
+|select      |€ 1.000.000       |for                            |Prijsklasse         |
+|select      |€ 1.500.000       |for                            |tot                 |
+|click       |Zoeken                                                                 |
+|click       |Maliebaan 50 A                                                         |
+|check       |page title        |Huis te koop: Maliebaan 50 A 3581 CS Utrecht [funda]|
+|click       |Kenmerken                                                              |
+|check       |value of          |Oorspronkelijke vraagprijs     |€ 1.395.000 k.k.    |
+|check       |value of          |woonoppervlakte                |300 m²              |
+|click       |Foto's                                                                 |
+|note        |Check whether the page title matches the supplied regular expression   |
+|check       |page title        |=~/.*Foto's.*/                                      |
+|show        |take screenshot   |Foto_1                                              |
+|click       |Volgende foto                                                          |
+|note        |Wait for the loading of the next photo to complete                     |
+|wait seconds|1                                                                      |
+|show        |take screenshot   |Foto_2                                              |
+|click       |Volgende foto                                                          |
+|wait seconds|1                                                                      |
+|show        |take screenshot   |Foto_3                                              |
+|click       |Vergroten                                                              |
+|wait seconds|1                                                                      |
+|show        |take screenshot   |Foto_3_groot                                        |
+
+
+h3. Sample output
+
+Partial screenshot of what we see in browser after running the test containing the script.
+
+!https://cloud.githubusercontent.com/assets/5467859/3121136/316561fa-e759-11e3-9a83-975a7840dd9c.png(Sample of Fitnesse result using script above)!
+
+h2. Example scenario
+
+Sample showing the usage of 'table template' (a custom subclass of Slim's scenario) to run a script multiple times with different parameters.
+
+bc.. 
+|table template|check original price                                             |
+|open          |http://www.funda.nl                                              |
+|enter         |@{address}, @{city}|as                        |Locatie           |
+|click         |Zoeken                                                           |
+|click         |@{address}                                                       |
+|click         |Kenmerken                                                        |
+|check         |value of           |Vraagprijs                |@{price}          |
+|check         |value of           |Oorspronkelijke vraagprijs|@{originalPrice}  |
+|check         |value of           |Inhoud                    |@{volume}         |
+|check         |value of           |woonoppervlakte           |@{squareMeters} m²|
+|check         |value of           |Bouwjaar                  |@{yearBuilt}      |
+
+
+|script|browser test|
+
+|check original price                                                                        |
+|address         |city   |price           |original price  |square meters|year built|volume  |
+|Maliebaan 50 A  |Utrecht|€ 1.295.000 k.k.|€ 1.395.000 k.k.|300          |1930      |900 m³  |
+|Wilhelminapark 7|Utrecht|€ 1.500.000 k.k.|null            |335          |1907      |1.200 m³|
+
+
+h4. Sample output
+
+Partial screenshot of what we see in the browser after running the test containing this code.
+
+!https://cloud.githubusercontent.com/assets/5467859/3121191/d814704a-e759-11e3-9757-fa3e56a40623.png(Sample output of the test above)!
