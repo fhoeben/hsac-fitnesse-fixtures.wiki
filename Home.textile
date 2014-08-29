@@ -23,6 +23,7 @@ This standalone installation can be started using
  @java -jar fitnesse-standalone.jar@ 
 from the wiki directory.
 
+A zip file containing the standalone version of the latest version of this project: can be downloaded from the "Cloud Bees build server":https://fhoeben.ci.cloudbees.com/job/hsac-fitnesse-fixtures/.
 
 h3. 2. Run on build server
 
@@ -35,7 +36,7 @@ The HTML results can be found in: @target/fitnesse-results/index.html@
 The Fitnesse suite to run can be specified by changing the value of the @@Suite@ annotation's value in @nl.hsac.fitnesse.fixture.FixtureDebugTest@,
 or (preferably) by adding a system property, called @fitnesseSuiteToRun@, specifying the suite to run to the build server's mvn execution.
 
-An example configuration a such a build configuration has been set up at "cloud bees":https://fhoeben.ci.cloudbees.com/job/hsac-fitnesse-fixtures-run-FitNesseTests/ which generated a "sample report":https://fhoeben.ci.cloudbees.com/job/hsac-fitnesse-fixtures-run-FitNesseTests/FitNesse_Results/ showing a run using a "Sauce Labs":https://saucelabs.com selenium driver.
+An example configuration a such a build configuration has been set up at "Cloud Bees":https://fhoeben.ci.cloudbees.com/job/hsac-fitnesse-fixtures-run-FitNesseTests/ which generated a "sample report":https://fhoeben.ci.cloudbees.com/job/hsac-fitnesse-fixtures-run-FitNesseTests/FitNesse_Results/ showing a run using a "Sauce Labs":https://saucelabs.com selenium driver.
 
 h3. 3. Fixture developer installation
 
