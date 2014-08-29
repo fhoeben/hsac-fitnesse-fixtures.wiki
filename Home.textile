@@ -18,10 +18,10 @@ h3. 1. Create standalone Fitnesse installation
 To create a standalone installation execute
  @mvn clean test dependency:copy-dependencies@
 
-The standalone installation is present in the wiki directory (and can be distributed by just copying this directory).
+The standalone installation is present in the @wiki@ directory (and can be distributed by just copying this directory).
 This standalone installation can be started using
  @java -jar fitnesse-standalone.jar@ 
-from the wiki directory.
+from the @wiki@ directory.
 
 A zip file containing the standalone version of the latest version of this project: can be downloaded from the "Cloud Bees build server":https://fhoeben.ci.cloudbees.com/job/hsac-fitnesse-fixtures/.
 
