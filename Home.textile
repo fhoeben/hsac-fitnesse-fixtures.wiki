@@ -23,7 +23,7 @@ This standalone installation can be started using
  @java -jar fitnesse-standalone.jar@ 
 from the @wiki@ directory.
 
-A zip file containing the standalone version of the latest version of this project: can be downloaded from the "Cloud Bees build server":https://fhoeben.ci.cloudbees.com/job/hsac-fitnesse-fixtures/.
+A zip file containing the standalone version of the latest version of this project can be downloaded from the "Cloud Bees build server":https://fhoeben.ci.cloudbees.com/job/hsac-fitnesse-fixtures/.
 
 h3. 2. Run on build server
 
