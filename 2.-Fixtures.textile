@@ -47,6 +47,7 @@ The heuristic to find places tries a number of translations of end user terms to
 |value of _+columnName+_ in row where _+selectColumn+_ is _+selectValue+_|finds the first row where the column with header 'selectColumn' is 'selectValue' and retrieves the value from the column with header 'columnName'|
 |click _+place+_ in row number _+rowIndex+_                            |clicks the button or link whose text matches 'place' in row number 'rowIndex'                                                                    |
 |click _+place+_ in row where _+selectColumn+_ is _+selectValue+_        |finds the first row where the column with header 'selectColumn' is 'selectValue' and clicks the button or link whose text matches 'place'        |
+|enter _+value+_ as _+columnName+_ in row where _+selectColumn+_ is _+selectValue+_|finds the first row where the column with header 'selectColumn' is 'selectValue' and enters 'value' in the column with header 'columnName'       |
 |text by xPath _+element xpath+_                                     |retrieves the text of the first element found by evaluating the xPath against the current page's DOM                                             |
 |text by class name _+class+_                                        |retrieves the text of the first element found with the specified class                                                                           |
 
