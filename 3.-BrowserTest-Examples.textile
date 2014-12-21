@@ -69,7 +69,4 @@ h4. Sample output
 Partial screenshot of what we see in the browser after running the test containing this code.
 
 !https://cloud.githubusercontent.com/assets/5467859/3121191/d814704a-e759-11e3-9757-fa3e56a40623.png(Sample output of the test above)!
-
-h2. Sample Video
-
-What happens during a run can be seen in the browser. A video of what happened during the last run on the Cloud Bees build server is recorded by Sauce Labs (a cloud Selenium offering) and can be seen on the "results page":https://fhoeben.ci.cloudbees.com/job/hsac-fitnesse-fixtures-run-FitNesseTests/FitNesse_Results/. 
+ 
