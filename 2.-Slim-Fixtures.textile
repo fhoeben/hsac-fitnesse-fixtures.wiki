@@ -48,6 +48,11 @@ The heuristic to find places tries a number of translations of end user terms to
 |click _+place+_ in row number _+rowIndex+_                            |clicks the button or link whose text matches 'place' in row number 'rowIndex'                                                                    |
 |click _+place+_ in row where _+selectColumn+_ is _+selectValue+_        |finds the first row where the column with header 'selectColumn' is 'selectValue' and clicks the button or link whose text matches 'place'        |
 |enter _+value+_ as _+columnName+_ in row where _+selectColumn+_ is _+selectValue+_|finds the first row where the column with header 'selectColumn' is 'selectValue' and enters 'value' in the column with header 'columnName'       |
+|download _+link+_                                                           |Downloads the target of the link (to the wiki's files section).                                                                                  |
+|download content from _+url+_                                               |Downloads the file at the specified url (to the wiki's files section).                                                                           |
+|select file _+file+_ for _+file input+_                                       |Selects the supplied file using the indicated input. The file may be in the wiki's files section, or on the local file system.                   |
+|current browser width                                                     |Retrieves the current width of the browser's window (in pixels).                                                                                 |
+|set browser width _+newWidth+_                                              |Sets the width of the browser's window to 'newWidth' (in pixels).                                                                                |
 |text by xPath _+element xpath+_                                     |retrieves the text of the first element found by evaluating the xPath against the current page's DOM                                             |
 |text by class name _+class+_                                        |retrieves the text of the first element found with the specified class                                                                           |
 
