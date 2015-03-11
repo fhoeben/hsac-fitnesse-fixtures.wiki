@@ -6,17 +6,19 @@ h1. A high level overview of the project's fixtures
 
 The main fixtures in the project are:
 # BrowserTest: test web applications using Selenium
-# XmlHttpTest: test web services
+# (Xml/Json)HttpTest: test web services
 
 h2. BrowserTest
 
 BrowserTest defines a basic language (a DSL of sorts) to interact with a website via a browser. A heuristic is used to find elements using end user terms.
 The language supported by BrowserTest is defined by its public methods, which can be used in combination with Slim's standard script verbs (e.g. check, ensure, reject, show).
+A specific subclass (NgBrowserTest) is included to test AngularJs sites. This class has functionality to wait for Angular requests to finish and find elements based on 'models', 'bindings' and 'repeaters' (borrowed from Protractor).
 
 h3. Language
 
 The main commands/keywords (i.e. public methods) offered by BrowserTest are listed below.
 The heuristic to find places tries a number of translations of end user terms to Selenium 'find' commands (e.g. is a full or partial label given, a link's or button's text, a placeholder). The first find that results in an element on the page is used by BrowserTest.
+
 
 |open _+url+_                                                        |opens the specified URL                                                                                                                          |
 |click _+place+_                                                     |performs mouse click at the designated place (e.g. link/button/checkbox/radio button)                                                            |
@@ -59,9 +61,9 @@ The heuristic to find places tries a number of translations of end user terms to
 |text by class name _+class+_                                        |retrieves the text of the first element found with the specified class                                                                           |
 
 
-h2. XmlHttpTest
+h2. HttpTest
 
-(Xml)HttpTest defines a language to interact with a server via HTTP requests (allowing SOAP (and REST) services to be tested). The XML subclass adds functionality to perform checks using XPath expressions on the response received.
+HttpTest defines a language to interact with a server via HTTP requests (allowing SOAP (and REST) services to be tested). The XMLHttpTest subclass adds functionality to perform checks using XPath expressions on the response received. The JsonHttpTest subclass adds functionality to perform checks using JsonPath expressions.
 
 h3. Language
 
@@ -72,6 +74,8 @@ The main commands/keywords (i.e. public methods) offered by XmlHttpTest are list
 |post template to _+url+_                      |Sends a POST to the specified url, determining the body by combining the configured template and values (see 'set value for' and 'template')                                  |
 |template _+location+_                         |Configures the Freemarker template to use on next call using 'post template to'.                                                                                              |
 |set value _+value+_ for _+name+_                |Stores the value for either a query or template parameter with the supplied name.                                                                                             |
+|set values _+values+_ for _+name+_     |Stores the a list of values (comma separated) for either a query or template parameter with the supplied name.                                                        |
+|post values to _+url+_               |Sends a POST containing all (url-encoded) values to the url.                                                                                                          |
 |set value _+value+_ for header _+name+_         |Stores the value for an HTTP header to add to subsequent requests.                                                                                                            |
 |clear values                                |Clears the list of name/value pairs to be added to GET requests or template evaluation.                                                                                       |
 |clear header values                         |Clears the list of HTTP headers to be sent with requests.                                                                                                                     |
@@ -80,6 +84,22 @@ The main commands/keywords (i.e. public methods) offered by XmlHttpTest are list
 |html response                               |Returns the last response body returned as HTML to be embedded in the test result table (in combination with the 'show' command).                                             |
 |response status                             |HTTP status code of last response received.                                                                                                                                   |
 |response is valid                           |Whether the last request was successful, or an error.                                                                                                                         |
+|set content type _+content-type+_    |Sets the content type to use when posting.                                                                                                                            |
+
+h4. JsonHttpTest
+
+The commands/keywords added, to those of HttpTest, by JsonHttpTest are listed below.
+
+|json path _+expression+_            |Evaluates the (definite) expression against the last response received.                                                      |
+|json path count _+expression+_      |Evaluates the (indefinite) expression against the last response received, counting the number of results.                    |
+|all json path matches _+expression+_|Evaluates the expression against the last response received and returns all results. Intended to be used with 'show' command.|
+
+
+
+h4. XmlHttpTest
+
+The commands/keywords added, to those of HttpTest, by XmlHttpTest are listed below.
+
 |xPath _+expression+_                          |Evaluates the expression against the last response received.                                                                                                                  |
 |all XPath matches _+expression+_              |Evaluates the expression against the last response received and returns all results. Intended to be used with 'show' command.                                                 |
 |register prefix _+prefix+_ for namespace _+url+_|Defines a prefix to be used to identify a namespace in subsequent 'xPath' evaluation.                                                                                         |
