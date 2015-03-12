@@ -9,7 +9,7 @@ The baseline Fitnesse installation offers the following features:
 # Run Fitnesse tests on a build server, reporting the results in both JUnit XML format and HTML.
 # Fitnesse installation for fixture developers containing:
 ** the fixture base classes (and Selenium drivers from Chrome and Internet Explorer),
-** "Maven class path plugin":https://github.com/fhoeben/fitnesse-maven-classpath (such that tests can use all dependencies from @pom.xml@),
+** "Maven class path plugin":https://github.com/amolenaar/fitnesse-maven-classpath (such that tests can use all dependencies from @pom.xml@),
 ** "HSAC's fitnesse-plugin":https://github.com/fhoeben/hsac-fitnesse-plugin to add additional Wiki features (random values, calculating relative dates, Slim scenarios without need to specify all parameters, Slim scripts that take a screenshot after each step),
 ** easy fixture debugging,
 
