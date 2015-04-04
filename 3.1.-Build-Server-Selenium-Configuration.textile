@@ -1,0 +1,20 @@
+The Selenium configuration (e.g. what browser on what platform) to use when testing websites in a jUnit suite via the @HsacFitNesseRunner@ (e.g. @nl.hsac.fitnesse.fixture.FixtureDebugTest@) can be overridden by using Java system properties. This allows different configurations on a build server to test with different browsers, without requiring different Wiki content, but only requiring a different build configuration.
+
+|\2. Possible configurations                                                                                                                                            |
+|Running the tests on a Selenium grid using a specific browser                              |set @seleniumGridUrl@ and @seleniumBrowser@      |
+|Running the tests on a Selenium grid by specifying the required capabilities of the browser|set @seleniumGridUrl@ and @seleniumCapabilities@ |
+|Running the tests on the build server (i.e. the machine running the jUnit test)            |set @seleniumBrowser@ (and NOT @seleniumGridUrl@)|
+
+The value of @seleniumCapabilities@ must be in the format: _key:value(,key:value)*_, for instance: @browserName:internet explorer, platform:Windows 8.1, version:11@. 
+*Please note* that if any capability value or key contains a space the entire property's value must be enclosed in double quotes (i.e. "), to ensure the whole string (and not just the part up to the first space) is seen as the value for @seleniumCapabilities@.
+
+h2. Sauce Labs
+
+A suite can be run using Selenium drivers from the cloud service "Sauce Labs":https://saucelabs.com by setting a @seleniumGridUrl@ pointing to their Selenium grid, containing your username and access key, and a @seleniumCapabilities@ describing the browser and platform you would like to use. Which capabilities your run requires can be determined using "Sauce Labs' Platforms Configurator":https://docs.saucelabs.com/reference/platforms-configurator/. The HTML report generate by such a run will embed the screencast created by Sauce Labs (as can be seen in the "example reports in release 1.6.1":https://github.com/fhoeben/hsac-fitnesse-fixtures/releases/download/v1.6.1/sample-results-chrome-osx.zip).
+So to run with Internet Explorer 11 on Windows 8.1, for instance, add the following options to the java process running the tests: 
+
+pre. -DseleniumGridUrl=http://<username>:<accessKey>@ondemand.saucelabs.com:80/wd/hub -DseleniumCapabilities="browserName:internet explorer, platform:Windows 8.1, version:11"
+
+h2. Setting Properties
+
+In a Jenkins Maven-based build these properties can be configured as @MAVEN_OPTS@ (e.g. @-DseleniumBrowser=chrome@) for the build. When using TeamCity these properties can be set as (system) build parameters for the project or configuration.
