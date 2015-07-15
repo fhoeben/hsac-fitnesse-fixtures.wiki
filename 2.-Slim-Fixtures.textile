@@ -121,6 +121,7 @@ h4. JsonHttpTest
 
 The commands/keywords added, to those of HttpTest, by JsonHttpTest are listed below.
 
+|post values as json to _+url+_      |Sends a POST containing all values (as JSON properties) to the url.                                                          |
 |json path _+expression+_            |Evaluates the (definite) expression against the last response received.                                                      |
 |json path count _+expression+_      |Evaluates the (indefinite) expression against the last response received, counting the number of results.                    |
 |all json path matches _+expression+_|Evaluates the expression against the last response received and returns all results. Intended to be used with 'show' command.|
