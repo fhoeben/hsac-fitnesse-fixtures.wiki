@@ -98,21 +98,23 @@ h3. Language
 
 The main commands/keywords (i.e. public methods) offered by XmlHttpTest are listed below.
 
-|get from _+url+_                              |Sends a GET to the specified url (parameters can be added using 'set value for').                                                                                             |
-|post _+body+_ to _+url+_                        |Sends a POST containing the specified body to the url.                                                                                                                        |
-|post template to _+url+_                      |Sends a POST to the specified url, determining the body by combining the configured template and values (see 'set value for' and 'template')                                  |
-|template _+location+_                         |Configures the Freemarker template to use on next call using 'post template to'.                                                                                              |
-|set value _+value+_ for _+name+_                |Stores the value for either a query or template parameter with the supplied name.                                                                                             |
+|get from _+url+_                     |Sends a GET to the specified url (parameters can be added using 'set value(s) for').                                                                                  |
+|post _+body+_ to _+url+_               |Sends a POST containing the specified body to the url.                                                                                                                |
+|post template to _+url+_             |Sends a POST to the specified url, determining the body by combining the configured template and values (see 'set value for' and 'template')                          |
+|template _+location+_                |Configures the Freemarker template to use on next call using 'post template to'.                                                                                      |
+|set value _+value+_ for _+name+_       |Stores the value for either a query or template parameter with the supplied name.                                                                                     |
 |set values _+values+_ for _+name+_     |Stores the a list of values (comma separated) for either a query or template parameter with the supplied name.                                                        |
 |post values to _+url+_               |Sends a POST containing all (url-encoded) values to the url.                                                                                                          |
-|set value _+value+_ for header _+name+_         |Stores the value for an HTTP header to add to subsequent requests.                                                                                                            |
-|clear values                                |Clears the list of name/value pairs to be added to GET requests or template evaluation.                                                                                       |
-|clear header values                         |Clears the list of HTTP headers to be sent with requests.                                                                                                                     |
-|request                                     |Returns the last url (including parameters) used for 'get from' or the body used for 'post (template) to'. Intended to be used in combination with the 'show' command.        |
-|response                                    |Returns the last response body returned. Intended to be used in combination with the 'show' or 'check' commands.                                                              |
-|html response                               |Returns the last response body returned as HTML to be embedded in the test result table (in combination with the 'show' command).                                             |
-|response status                             |HTTP status code of last response received.                                                                                                                                   |
-|response is valid                           |Whether the last request was successful, or an error.                                                                                                                         |
+|set value _+value+_ for header _+name+_|Stores the value for an HTTP header to add to subsequent requests.                                                                                                    |
+|delete _+url+_                       |Sends a DELETE to the specified url (parameters can be added using 'set value(s) for').                                                                               |
+|clear values                       |Clears the list of name/value pairs to be added to GET requests or template evaluation.                                                                               |
+|clear header values                |Clears the list of HTTP headers to be sent with requests.                                                                                                             |
+|request                            |Returns the last url (including parameters) used for 'get from' or the body used for 'post (template) to'. Intended to be used in combination with the 'show' command.|
+|response                           |Returns the last response body returned. Intended to be used in combination with the 'show' or 'check' commands.                                                      |
+|html response                      |Returns the last response body returned as HTML to be embedded in the test result table (in combination with the 'show' command).                                     |
+|response status                    |HTTP status code of last response received.                                                                                                                           |
+|response headers                   |HTTP headers received with last response.                                                                                                                             |
+|response is valid                  |Whether the last request was successful, or an error.                                                                                                                 |
 |set content type _+content-type+_    |Sets the content type to use when posting.                                                                                                                            |
 
 h4. JsonHttpTest
