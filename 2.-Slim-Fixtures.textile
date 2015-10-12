@@ -111,6 +111,8 @@ The main commands/keywords (i.e. public methods) offered by XmlHttpTest are list
 |set values _+values+_ for _+name+_     |Stores the a list of values (comma separated) for either a query or template parameter with the supplied name.                                                        |
 |post values to _+url+_               |Sends a POST containing all (url-encoded) values to the url.                                                                                                          |
 |set value _+value+_ for header _+name+_|Stores the value for an HTTP header to add to subsequent requests.                                                                                                    |
+|put _+body+_ to _+url+_                |Sends a PUT containing the specified body to the url.                                                                                                                 |
+|put template to _+url+_              |Sends a PUT to the specified url, determining the body by combining the configured template and values (see 'set value for' and 'template')                           |
 |delete _+url+_                       |Sends a DELETE to the specified url (parameters can be added using 'set value(s) for').                                                                               |
 |clear values                       |Clears the list of name/value pairs to be added to GET requests or template evaluation.                                                                               |
 |clear header values                |Clears the list of HTTP headers to be sent with requests.                                                                                                             |
