@@ -2,6 +2,8 @@ This project assists in testing (SOAP) web services and web applications by prov
 
 The fixtures provided aim to assist in testing (SOAP) web services and web applications (using Selenium) minimizing the amount of (custom) Java code needed to define tests.
 
+!https://travis-ci.org/fhoeben/hsac-fitnesse-fixtures.svg?branch=master!:https://travis-ci.org/fhoeben/hsac-fitnesse-fixtures
+
 h2. Baseline installation features
 
 The baseline Fitnesse installation offers the following features:
