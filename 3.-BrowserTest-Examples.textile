@@ -38,6 +38,8 @@ Partial screenshot of what we see in browser after running the test containing t
 
 !https://cloud.githubusercontent.com/assets/5467859/3121136/316561fa-e759-11e3-9a83-975a7840dd9c.png(Sample of Fitnesse result using script above)!
 
+Up-to-date output can be seen in the "example test report":http://fhoeben.github.io/hsac-fitnesse-fixtures/examples-results/HsacExamples.SlimTests.BrowserTests.ScriptTest.html.
+
 h2. Example scenario
 
 Sample showing the usage of 'table template' (a custom subclass of Slim's scenario) to run a script multiple times with different parameters.
@@ -69,4 +71,5 @@ h4. Sample output
 Partial screenshot of what we see in the browser after running the test containing this code.
 
 !https://cloud.githubusercontent.com/assets/5467859/3121191/d814704a-e759-11e3-9757-fa3e56a40623.png(Sample output of the test above)!
- 
+
+Once again "the example test report":http://fhoeben.github.io/hsac-fitnesse-fixtures/examples-results/HsacExamples.SlimTests.BrowserTests.ScenarioTest.html contains an up-to-date version. 
