@@ -134,6 +134,16 @@ The main commands/keywords (i.e. public methods) offered by XmlHttpTest are list
 |response time                      |Time (in milliseconds) it took to send the last request and receive its response.                                                                                     |
 |response headers                   |HTTP headers received with last response.                                                                                                                             |
 |response is valid                  |Whether the last request was successful, or an error.                                                                                                                 |
+|set store cookies _+true/false+_     |Whether cookies received, which are not expired, should be stored (defaults to 'false') and sent with subsequent requests.                                            |
+|cookie values                      |Names and values of all cookies stored.                                                                                                                               |
+|cookie _+name+_ value                |Value of stored cookie with name 'name'.                                                                                                                              |
+|cookie _+name+_ domain               |Domain of stored cookie with name 'name'.                                                                                                                             |
+|cookie _+name+_ path                 |Path of stored cookie with name 'name'.                                                                                                                               |
+|cookie _+name+_ is persistent        |Whether stored cookie with name 'name' is persistent.                                                                                                                 |
+|cookie _+name+_ is secure            |Whether stored cookie with name 'name' requires a secure connection (i.e. should only be sent over secured connections).                                              |
+|cookie _+name+_ is http only         |Whether stored cookie with 'name' is http-only (not accessible to Javascript).                                                                                        |
+|cookie _+name+_ attribute _+attribute+_|Value of attribute 'attribute' of stored cookie with name 'name'.                                                                                                     |
+|clear cookies                      |Clears the stored cookies.                                                                                                                                            |
 |set content type _+content-type+_    |Sets the content type to use when posting.                                                                                                                            |
 
 h4. JsonHttpTest
