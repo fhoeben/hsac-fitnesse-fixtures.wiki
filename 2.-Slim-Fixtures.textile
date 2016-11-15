@@ -146,6 +146,15 @@ The main commands/keywords (i.e. public methods) offered by XmlHttpTest are list
 |clear cookies                      |Clears the stored cookies.                                                                                                                                            |
 |copy browser cookies               |Adds all current Selenium (i.e. BrowserTest's) cookies to the stored cookies. This will also ensure these will be sent with subsequent requests and all received cookies are stored.|
 |set content type _+content-type+_    |Sets the content type to use when posting.                                                                                                                            |
+|repeat until response status is _+value+_|If the last response status is not 'value': repeats last request until it is.                                                                                                           |
+|repeat until response is _+value+_       |If the last response is not 'value': repeats last request until it is.                                                                                                                  |
+|repeat until header _+name+_ is _+value+_  |If HTTP header 'name' for the last response is not 'value': repeats last request until it does.                                                                                         |
+|repeat count                           |Returns the number of requests sent by the last 'repeat until ...' command.                                                                                                             |
+|time spent repeating                   |Returns the number of milliseconds the last 'repeat until ...' command took.                                                                                                            |
+|repeat at most	_+count+_ times           |Sets the maximum number of requests sent by 'repeat until ...' commands. The commands will return false if this number is reached without the condition being met.                      |
+|repeat at most	times                   |Returns the maximum number of requests sent by 'repeat until ...' commands.                                                                                                             |
+|set repeat interval to _+interval+_      |Sets the number of milliseconds between requests sent by 'repeat until ...' commands.                                                                                                   |
+|repeat interval                        |Returns the number of milliseconds between requests sent by 'repeat until ...' commands.                                                                                                |
 
 h4. JsonHttpTest
 
@@ -155,6 +164,7 @@ The commands/keywords added, to those of HttpTest, by JsonHttpTest are listed be
 |json path _+expression+_            |Evaluates the (definite) expression against the last response received.                                                      |
 |json path count _+expression+_      |Evaluates the (indefinite) expression against the last response received, counting the number of results.                    |
 |all json path matches _+expression+_|Evaluates the expression against the last response received and returns all results. Intended to be used with 'show' command.|
+|repeat until json path _+expression+_ is _+value+_|If 'expression' does not evaluates to 'value' for the last response: repeats last request until it does.                                                         |
 
 
 
@@ -169,3 +179,4 @@ The commands/keywords added, to those of HttpTest, by XmlHttpTest are listed bel
 |xPath double _+expression+_                   |Evaluates the expression against the last response received, returning a floating point number (allowing "relative value tests":http://fitnesse.org/FitNesse.UserGuide.WritingAcceptanceTests.SliM.ValueComparisons).|
 |raw xPath _+expression+_                                    |Evaluates the expression against the last response received, ignoring any (SOAP) faults received (which cause 'xPath _+expression+_' to throw an exception).                                           |
 |create file _+fileName+_ from base64 content of _+expression+_|Evaluates the expression against the last response received, expecting the found element to contain a base64 encoded value. That value will be saved to a file and a link to the file returned.      |
+|repeat until xPath _+expression+_ is _+value+_                |If 'expression' does not evaluates to 'value' for the last response: repeats last request until it does.                                                                                             |
