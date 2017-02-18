@@ -15,7 +15,7 @@ The baseline Fitnesse installation offers the following features:
 ** "HSAC's fitnesse-plugin":https://github.com/fhoeben/hsac-fitnesse-plugin to add additional Wiki features (random values, calculating relative dates, Slim scenarios without need to specify all parameters, Slim scripts that take a screenshot after each step),
 ** easy fixture debugging,
 
-h3. 1. To create your own test project
+h3. To create your own test project
 
 When you want to use the project's baseline to create and maintain your own test suite, we recommend creating your own Maven project based on the project. This will allow you to run and maintain your test set, in version control, without the need to keep your own copies of dependencies (neither Selenium WebDrivers nor Java libraries).
 
@@ -31,7 +31,7 @@ To create a Maven project to run your own tests, based on this project's baselin
  * Start the wiki, as described in the generated project's "README.md":https://github.com/fhoeben/fitnesse-project-archetype/blob/master/src/main/resources/archetype-resources/README.md#running-locally.
  * Start writing tests (and custom fixtures if needed)...
 
-h3. 2. Create standalone Fitnesse installation
+h3. 1. Create standalone Fitnesse installation
 
 To create a standalone installation execute
  @mvn clean package -DskipTests@
@@ -44,7 +44,7 @@ from the @wiki@ directory (or directory where the 'standalone.zip' was extracted
 A zip file containing released versions of this project can be downloaded from the "Releases":https://github.com/fhoeben/hsac-fitnesse-fixtures/releases or "Maven Central":http://central.maven.org/maven2/nl/hsac/hsac-fitnesse-fixtures/.
 A similar "zip file containing the latest 'snapshot' (i.e. not released but based on the most recent code) version":http://fhoeben.github.io/hsac-fitnesse-fixtures/hsac-fitnesse-fixtures-snapshot-standalone.zip is published as part of the automated build of this project.
 
-h3. 3. Run on build server
+h3. 2. Run on build server
 
 To run the tests on a build server have the build server checkout the project and execute
  @mvn clean test-compile failsafe:integration-test@ 
@@ -61,7 +61,7 @@ The Selenium configuration (e.g. what browser on what platform) to use when test
 
 Example reports for "Windows using a Sauce Labs Selenium driver":http://fhoeben.github.io/hsac-fitnesse-fixtures/examples-results/ and "Linux with PhantomJs":http://fhoeben.github.io/hsac-fitnesse-fixtures/acceptance-test-results/ are generated in the automated build process of this project.
 
-h3. 4. Fixture developer installation
+h3. 3. Fixture developer installation
 
 Import this project in your favorite Java IDE (with Maven support).
 
