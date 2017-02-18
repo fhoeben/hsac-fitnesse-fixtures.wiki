@@ -16,6 +16,7 @@ The baseline Fitnesse installation offers the following features:
 ** easy fixture debugging,
 
 h3. 1. To create your own test project
+
 When you want to use the project's baseline to create and maintain your own test suite, we recommend creating your own Maven project based on the project. This will allow you to run and maintain your test set, in version control, without the need to keep your own copies of dependencies (neither Selenium WebDrivers nor Java libraries).
 
 To create a Maven project to run your own tests, based on this project's baseline (assuming you already have a working "Maven installation":https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html):
@@ -44,6 +45,7 @@ A zip file containing released versions of this project can be downloaded from t
 A similar "zip file containing the latest 'snapshot' (i.e. not released but based on the most recent code) version":http://fhoeben.github.io/hsac-fitnesse-fixtures/hsac-fitnesse-fixtures-snapshot-standalone.zip is published as part of the automated build of this project.
 
 h3. 3. Run on build server
+
 To run the tests on a build server have the build server checkout the project and execute
  @mvn clean test-compile failsafe:integration-test@ 
 Append @failsafe:verify@ to the command if you want the build to fail in case of test failures.
