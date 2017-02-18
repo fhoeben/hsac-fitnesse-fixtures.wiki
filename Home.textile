@@ -1,4 +1,4 @@
-This project assists in testing (SOAP) web services and web applications by providing an application to define and run tests. To this end it contains a baseline installation of "Fitnesse":http://fitnesse.org (an acceptance testing wiki framework) and some FitNesse fixture (base) classes.
+This project assists in testing (SOAP) web services and web applications by providing an application to define and run tests. To this end it contains a baseline installation of "FitNesse":http://fitnesse.org (an acceptance testing wiki framework) and some FitNesse fixture (base) classes.
 
 The fixtures provided aim to assist in testing (SOAP) web services and web applications (using Selenium) minimizing the amount of (custom) Java code needed to define tests.
 
@@ -6,10 +6,10 @@ The fixtures provided aim to assist in testing (SOAP) web services and web appli
 
 h2. Baseline installation features
 
-The baseline Fitnesse installation offers the following features:
-# Ability to easily create a standalone (no JDK or Maven required) Fitnesse environment.
-# Run Fitnesse tests on a build server, reporting the results in both JUnit XML format and HTML.
-# Fitnesse installation for fixture developers containing:
+The baseline FitNesse installation offers the following features:
+# Ability to easily create a standalone (no JDK or Maven required) FitNesse environment.
+# Run FitNesse tests on a build server, reporting the results in both JUnit XML format and HTML.
+# FitNesse installation for fixture developers containing:
 ** the fixture base classes (and Selenium drivers for Chrome, Internet Explorer and PhantomJs),
 ** "Maven class path plugin":https://github.com/amolenaar/fitnesse-maven-classpath (such that tests can use all dependencies from @pom.xml@),
 ** "HSAC's fitnesse-plugin":https://github.com/fhoeben/hsac-fitnesse-plugin to add additional Wiki features (random values, calculating relative dates, Slim scenarios without need to specify all parameters, Slim scripts that take a screenshot after each step),
@@ -31,7 +31,7 @@ To create a Maven project to run your own tests, based on this project's baselin
  * Start the wiki, as described in the generated project's "README.md":https://github.com/fhoeben/fitnesse-project-archetype/blob/master/src/main/resources/archetype-resources/README.md#running-locally.
  * Start writing tests (and custom fixtures if needed)...
 
-h3. 1. Create standalone Fitnesse installation
+h3. 1. Create standalone FitNesse installation
 
 To create a standalone installation execute
  @mvn clean package -DskipTests@
@@ -53,7 +53,7 @@ Append @failsafe:verify@ to the command if you want the build to fail in case of
 The result in JUnit XML results can be found in: @target/failsafe-reports@ (most build servers will pick these up automatically)
 The HTML results can be found in: @target/fitnesse-results/index.html@
 
-The Fitnesse suite to run can be specified by changing the value of the @@Suite@ annotation's value in @nl.hsac.fitnesse.fixture.FixtureDebugTest@,
+The FitNesse suite to run can be specified by changing the value of the @@Suite@ annotation's value in @nl.hsac.fitnesse.fixture.FixtureDebugTest@,
 or (preferably) by adding a system property, called @fitnesseSuiteToRun@, specifying the suite to run to the build server's mvn execution.
 By using the @@SuiteFilter@ and @@ExcludeSuiteFilter@ annotations, or (preferably) by adding @suiteFilter@ and/or @excludeSuiteFilter@ system properties, one can provide tags to in- or exclude and further filter the tests to run within the specified suite. Provide multiple tags by comma-separating them.
 
@@ -65,12 +65,12 @@ h3. 3. Fixture developer installation
 
 Import this project in your favorite Java IDE (with Maven support).
 
-To start Fitnesse: have the IDE execute
+To start FitNesse: have the IDE execute
  @mvn compile exec:exec@
-The port used by Fitnesse can be controlled by changing the @fitnesse.port@ property's value in @pom.xml@.
-Fitnesse will be available at http://localhost:<fitnesse.port>/ 
+The port used by FitNesse can be controlled by changing the @fitnesse.port@ property's value in @pom.xml@.
+FitNesse will be available at http://localhost:<fitnesse.port>/ 
 
-To debug a fixture used in a Fitnesse page: change @@Suite@ annotation's value to contain page name in @nl.hsac.fitnesse.fixture.FixtureDebugTest@, then just debug this test.
+To debug a fixture used in a FitNesse page: change @@Suite@ annotation's value to contain page name in @nl.hsac.fitnesse.fixture.FixtureDebugTest@, then just debug this test.
 
 
 
