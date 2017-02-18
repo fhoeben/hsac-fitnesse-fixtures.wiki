@@ -15,7 +15,22 @@ The baseline Fitnesse installation offers the following features:
 ** "HSAC's fitnesse-plugin":https://github.com/fhoeben/hsac-fitnesse-plugin to add additional Wiki features (random values, calculating relative dates, Slim scenarios without need to specify all parameters, Slim scripts that take a screenshot after each step),
 ** easy fixture debugging,
 
-h3. 1. Create standalone Fitnesse installation
+h3. 1. To create your own test project
+When you want to use the project's baseline to create and maintain your own test suite, we recommend creating your own Maven project based on the project. This will allow you to run and maintain your test set, in version control, without the need to keep your own copies of dependencies (neither Selenium WebDrivers nor Java libraries).
+
+To create a Maven project to run your own tests, based on this project's baseline (assuming you already have a working "Maven installation":https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html):
+ * Go to the directory below which you want to create the project.
+ * Use the "archetype, @nl.hsac:fitnesse-project,@":https://github.com/fhoeben/fitnesse-project-archetype to generate the project:
+   * On the commandline execute: @mvn archetype:generate -DarchetypeGroupId=nl.hsac -DarchetypeArtifactId=fitnesse-project@ (or use your IDE's ability to create a project from an archetype).
+   * Answer the prompts for 'groupId', 'artifactId' and 'package' for the project.
+ * ''Alternatively'' you could also manually copy and update a sample project:
+   * Clone or download the "sample project":https://github.com/fhoeben/sample-fitnesse-project to a new directory.
+   * Update the 'groupId' and 'artifactId' in the "pom.xml":https://github.com/fhoeben/sample-fitnesse-project/blob/master/pom.xml downloaded as part of the sample to reflect your own organisation and project name.
+   * Move the file for Java class "@FixtureDebugTest@":https://github.com/fhoeben/sample-fitnesse-project/blob/master/src/test/java/nl/hsac/fitnesse/sample_project/FixtureDebugTest.java to a package/directory of your choice.
+ * Start the wiki, as described in the generated project's "README.md":https://github.com/fhoeben/fitnesse-project-archetype/blob/master/src/main/resources/archetype-resources/README.md#running-locally.
+ * Start writing tests (and custom fixtures if needed)...
+
+h3. 2. Create standalone Fitnesse installation
 
 To create a standalone installation execute
  @mvn clean package -DskipTests@
@@ -28,22 +43,23 @@ from the @wiki@ directory (or directory where the 'standalone.zip' was extracted
 A zip file containing released versions of this project can be downloaded from the "Releases":https://github.com/fhoeben/hsac-fitnesse-fixtures/releases or "Maven Central":http://central.maven.org/maven2/nl/hsac/hsac-fitnesse-fixtures/.
 A similar "zip file containing the latest 'snapshot' (i.e. not released but based on the most recent code) version":http://fhoeben.github.io/hsac-fitnesse-fixtures/hsac-fitnesse-fixtures-snapshot-standalone.zip is published as part of the automated build of this project.
 
-h3. 2. Run on build server
-
+h3. 3. Run on build server
 To run the tests on a build server have the build server checkout the project and execute
  @mvn clean test-compile failsafe:integration-test@ 
+Append @failsafe:verify@ to the command if you want the build to fail in case of test failures.
 
 The result in JUnit XML results can be found in: @target/failsafe-reports@ (most build servers will pick these up automatically)
 The HTML results can be found in: @target/fitnesse-results/index.html@
 
 The Fitnesse suite to run can be specified by changing the value of the @@Suite@ annotation's value in @nl.hsac.fitnesse.fixture.FixtureDebugTest@,
 or (preferably) by adding a system property, called @fitnesseSuiteToRun@, specifying the suite to run to the build server's mvn execution.
+By using the @@SuiteFilter@ and @@ExcludeSuiteFilter@ annotations, or (preferably) by adding @suiteFilter@ and/or @excludeSuiteFilter@ system properties, one can provide tags to in- or exclude and further filter the tests to run within the specified suite. Provide multiple tags by comma-separating them.
 
 The Selenium configuration (e.g. what browser on what platform) to use when testing websites can be overridden by using system properties. This allows different configurations on the build server to test with different browsers, without requiring different Wiki content, but "only requiring a different build configuration":3.1.-Build-Server-Selenium-Configuration.
 
 Example reports for "Windows using a Sauce Labs Selenium driver":http://fhoeben.github.io/hsac-fitnesse-fixtures/examples-results/ and "Linux with PhantomJs":http://fhoeben.github.io/hsac-fitnesse-fixtures/acceptance-test-results/ are generated in the automated build process of this project.
 
-h3. 3. Fixture developer installation
+h3. 4. Fixture developer installation
 
 Import this project in your favorite Java IDE (with Maven support).
 
