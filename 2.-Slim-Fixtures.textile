@@ -164,6 +164,7 @@ The commands/keywords added, to those of HttpTest, by JsonHttpTest are listed be
 |json path _+expression+_            |Evaluates the (definite) expression against the last response received.                                                      |
 |json path count _+expression+_      |Evaluates the (indefinite) expression against the last response received, counting the number of results.                    |
 |all json path matches _+expression+_|Evaluates the expression against the last response received and returns all results. Intended to be used with 'show' command.|
+|element _+index+_ of json path _+expression+_     |Evaluates the (indefinite) expression against the last response received, and returns the index-th element of the results.                                       |
 |repeat until json path _+expression+_ is _+value+_|If 'expression' does not evaluates to 'value' for the last response: repeats last request until it does.                                                         |
 
 
