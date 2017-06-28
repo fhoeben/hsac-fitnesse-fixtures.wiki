@@ -1,6 +1,6 @@
 # FitNesse / HSAC installation guide
 
-This is a step by step guide to get HSAC up and running on your machine. This guide is using Windows 10 as an OS, the steps will be similar in another environment. This guide uses IntelliJ as an Integrated Development Environment as it will allow you to get most out of FitNesse and to manage the running and updating of FitNesse as well as version control on the test files you are creating.
+This is a step by step guide to get a test project based on HSAC's FitNesse baseline up and running on your machine. This guide is using Windows 10 as an OS, the steps will be similar in another environment. This guide uses IntelliJ as an Integrated Development Environment as it will allow you to get most out of FitNesse and to manage the running and updating of FitNesse as well as version control on the test files you are creating.
 
 ## Supporting tools setup
 
@@ -27,7 +27,7 @@ While it can be assumed most people have this already, just to make you do too. 
  
 ## FitNesse project setup
 
-With the above tooling in place, create a folder on a local drive where the FitNesse project will be placed. I would suggest `C:\Git\FitNesse` and avoid moving it very deep into your `Documents and Setting`.
+With the above tooling in place, create a folder on a local drive where the FitNesse project will be placed. I would suggest `C:\Git\FitNesse` and avoid moving it into your `Documents and Settings` (since directories with spaces sometimes give problems).
 
 Now after it's installation, open IntelliJ and click Next a lot for a window should appear that will look something like this:
 
@@ -49,7 +49,7 @@ Now there will be some time for the application to download and set up your proj
  ![Bare Screen](https://github.com/keetron/sample-fitnesse-project/blob/InstallGuide/wiki/FitNesseRoot/Manual/img/BareScreen.PNG)
 
 
-After setting up the project, we need to install the FitNesse plugin. Go to `File, Settings` and open Plugins. In this window, click `Browse Repositories` and search for `Fitnesse`, choose the most recent option and click `Install`. IntelliJ will need to reboot after installation.
+After setting up the project, we need to install the FitNesse plugin. Go to `File, Settings` and open Plugins. In this window, click `Browse Repositories` and search for `fitnesse`, choose the most recent option and click `Install`. IntelliJ will need to reboot after installation.
  
 We only need to set up the JDK in this project and for that go to the `File` menu, choose `Project Structure` and you will get a screen saying there is no SDK available so we will add it. For that, click `New`, choose `JDK` and browse to the JDK folder you installed earlier in this setup tutorial. If you installed using the defaults it can be found at `C:\Program Files\Java\jdk1.8_131` (although the version might differ a bit). Just select the folder and click `OK`, the JDK should be now selected in the Project Structure, so you can click `OK`.
 
@@ -80,7 +80,7 @@ To run FitNesse, simply click the little green triangle next to the `Run Configu
 
 ![FitNesse Run Button](https://github.com/keetron/sample-fitnesse-project/blob/InstallGuide/wiki/FitNesseRoot/Manual/img/RunFitNesse.PNG)
 
-In the bottom of the IntelliJ window, a console should come up and start doing things, FitNesse could throw a firewall warning, just accept this as some things need to be pulled from internet repositories. When it done, it should look somewhat like this:
+In the bottom of the IntelliJ window, a console should come up and start doing things, Windows could throw a firewall warning, just accept this as some things need to be pulled from internet repositories. When it done, it should look somewhat like this:
 
 ![FitNesse Running](https://github.com/keetron/sample-fitnesse-project/blob/InstallGuide/wiki/FitNesseRoot/Manual/img/FitNesseRunning.PNG)
 
