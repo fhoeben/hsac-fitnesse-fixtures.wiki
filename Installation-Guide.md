@@ -23,7 +23,7 @@ Download IntelliJ from <https://www.jetbrains.com/idea/download/>, specifically 
 
 ###### Chrome
 
-While it can be assumed most people have this already, just to make you do too. Find chrome at <https://www.google.com/chrome/browser/desktop/index.html>.
+While it can be assumed most people have this already, just to make sure you do too. Find chrome at <https://www.google.com/chrome/browser/desktop/index.html>.
  
 ## FitNesse project setup
 
