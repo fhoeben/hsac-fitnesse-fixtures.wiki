@@ -10,7 +10,7 @@ The main fixtures in the project are:
 
 h2. BrowserTest
 
-BrowserTest defines a language (a DSL of sorts) to interact with a website via a browser. Normally a heuristic is used to find elements using end-user terms, leading to readable wiki pages describing tests, robust to technical changes in the site's HTML. But this heuristic may be bypassed in favor of technical selectors (e.g. 'id=abc1') to specify which element is meant. Furthermore BrowserTest retries finding elements (for a configurable time) if it cannot locate the immediately. This allows tests of dynamic web pages (where the page content is updated asynchronous using JavaScript) or using browsers where Selenium is not always able to determine whether a page load is complete (e.g. Safari).
+BrowserTest defines a language (a DSL of sorts) to interact with a website via a browser. Normally a "heuristic":https://github.com/fhoeben/hsac-fitnesse-fixtures/wiki/Heuristic-Used-by-Browser-Test is used to find elements using end-user terms, leading to readable wiki pages describing tests, robust to technical changes in the site's HTML. But this heuristic may be bypassed in favor of technical selectors (e.g. 'id=abc1') to specify which element is meant. Furthermore BrowserTest retries finding elements (for a configurable time) if it cannot locate the immediately. This allows tests of dynamic web pages (where the page content is updated asynchronous using JavaScript) or using browsers where Selenium is not always able to determine whether a page load is complete (e.g. Safari).
 
 The language supported by BrowserTest is defined by its public methods, which can be used in combination with Slim's standard script verbs (e.g. check, ensure, reject, show).
 BrowserTest's language will suffice for many tests, but can be extended by creating a custom subclass. 
@@ -22,7 +22,7 @@ h3. Language
 h4. BrowserTest
 
 The main commands/keywords (i.e. public methods) offered by BrowserTest are listed below.
-The heuristic to find places tries a number of translations of end user terms to Selenium 'find' commands (e.g. is a full or partial label given, a link's or button's text, a placeholder). The first 'find' that results in an element on the page is used by BrowserTest.
+The "heuristic":https://github.com/fhoeben/hsac-fitnesse-fixtures/wiki/Heuristic-Used-by-Browser-Test to find places tries a number of translations of end user terms to Selenium 'find' commands (e.g. is a full or partial label given, a link's or button's text, a placeholder). The first 'find' that results in an element on the page is used by BrowserTest.
 
 
 |open _+url+_                                                                |opens the specified URL                                                                                                                                                                                                                             |
