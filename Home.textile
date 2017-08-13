@@ -10,7 +10,7 @@ The baseline FitNesse installation offers the following features:
 # Ability to easily create a standalone (no JDK or Maven required) FitNesse environment.
 # Run FitNesse tests on a build server, reporting the results in both JUnit XML format and HTML.
 # FitNesse installation for fixture developers containing:
-** the fixture base classes (and Selenium drivers for Chrome, Internet Explorer and PhantomJs),
+** the fixture base classes (and Selenium drivers for Chrome, Internet Explorer and Firefox),
 ** "Maven class path plugin":https://github.com/amolenaar/fitnesse-maven-classpath (such that tests can use all dependencies from @pom.xml@),
 ** "HSAC's fitnesse-plugin":https://github.com/fhoeben/hsac-fitnesse-plugin to add additional Wiki features (random values, calculating relative dates, Slim scenarios without need to specify all parameters, Slim scripts that take a screenshot after each step),
 ** easy fixture debugging,
@@ -59,7 +59,7 @@ By using the @@SuiteFilter@ and @@ExcludeSuiteFilter@ annotations, or (preferabl
 
 The Selenium configuration (e.g. what browser on what platform) to use when testing websites can be overridden by using system properties. This allows different configurations on the build server to test with different browsers, without requiring different Wiki content, but "only requiring a different build configuration":3.1.-Build-Server-Selenium-Configuration.
 
-Example reports for "Windows using a Sauce Labs Selenium driver":http://fhoeben.github.io/hsac-fitnesse-fixtures/examples-results/ and "Linux with PhantomJs":http://fhoeben.github.io/hsac-fitnesse-fixtures/acceptance-test-results/ are generated in the automated build process of this project.
+Example reports for "Windows using a Sauce Labs Selenium driver":http://fhoeben.github.io/hsac-fitnesse-fixtures/examples-results/ and "Linux with Chrome Headless":http://fhoeben.github.io/hsac-fitnesse-fixtures/acceptance-test-results/ are generated in the automated build process of this project.
 
 h3. 3. Fixture developer installation
 
