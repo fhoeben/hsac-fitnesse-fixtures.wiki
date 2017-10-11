@@ -49,7 +49,7 @@ Now there will be some time for the application to download and set up your proj
  ![Bare Screen](https://github.com/keetron/sample-fitnesse-project/blob/InstallGuide/wiki/FitNesseRoot/Manual/img/BareScreen.PNG)
 
 
-After setting up the project, we need to install the FitNesse plugin. Go to `File, Settings` and open Plugins. In this window, click `Browse Repositories` and search for `fitnesse`, choose the most recent option and click `Install`. IntelliJ will need to reboot after installation.
+After setting up the project, we need to install the FitNesse plugin. Go to `File, Settings` and open `Plugins`. In this window, click `Browse Repositories` and search for `fitnesse`, choose the most recent option and click `Install`. IntelliJ will need to reboot after installation.
  
 We only need to set up the JDK in this project and for that go to the `File` menu, choose `Project Structure` and you will get a screen saying there is no SDK available so we will add it. For that, click `New`, choose `JDK` and browse to the JDK folder you installed earlier in this setup tutorial. If you installed using the defaults it can be found at `C:\Program Files\Java\jdk1.8_131` (although the version might differ a bit). Just select the folder and click `OK`, the JDK should be now selected in the Project Structure, so you can click `OK`.
 
