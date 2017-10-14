@@ -53,9 +53,6 @@ After setting up the project, we need to install the FitNesse plugin. Go to `Fil
  
 We only need to set up the JDK in this project and for that go to the `File` menu, choose `Project Structure` and you will get a screen saying there is no SDK available so we will add it. For that, click `New`, choose `JDK` and browse to the JDK folder you installed earlier in this setup tutorial. If you installed using the defaults it can be found at `C:\Program Files\Java\jdk1.8_131` (although the version might differ a bit). Just select the folder and click `OK`, the JDK should be now selected in the Project Structure, so you can click `OK`.
 
-The last step needed is to apply a workaround for an [issue with the FitNesse plugin](https://github.com/gshakhn/idea-fitnesse/issues/44). For that go to the `File` menu, choose `Settings`, select `Editor/General` in the tree view on the left (you can make the tree smaller by typing `rich text` in the search box at its top), in the pane on the right scroll down to the option `Copy rich text by default` and disable it. Close the settings window by clicking `OK`.
-![Copy rich text option](https://user-images.githubusercontent.com/96249/29337137-91d90c3a-8210-11e7-92aa-ebca9a286aac.png)
-
 ## Build and Run FitNesse
 
 ##### Build FitNesse
