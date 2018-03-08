@@ -44,14 +44,17 @@ It is possible to extends the heuristics used by BrowserTest. For this, you need
 - getContainerElement()
 
 ### Example 1:
+```
 @Override
 protected WebElement getContainerElement(String container) {
    return firstNonNull(
            () -> findElement(By.id(container)),
            () -> super.getContainerElement(container));
 }
+```
 
 ### Example 2:
+```
 @Override
 protected WebElement getElementToRetrieveValue(String place, String container) {
    return doInContainer(container,
@@ -65,3 +68,4 @@ private getElementInRow(String place) {
 			".//div[@class='row']/div/text()[contains(normalized(.),'%s:')]/../../div[2]",
 			 place)
 }
+```
