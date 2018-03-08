@@ -33,3 +33,35 @@ _Same as for 'Click'_
 ## Search Context
  * Legend's text to select fieldset
  * Aria-label (either 'aria-label' attribute value or the text of an element identified by an 'aria-labelledby' attribute)
+
+## Adapted Heuristics
+It is possible to extends the heuristics used by BrowserTest. For this, you need to extends BrowserTest and override one of the following methods:
+- getElementToClick()
+- getElementToCheckVisibility()
+- getElementToSendValue()
+- getElementToSelectFor()
+- getElementToRetrieveValue()
+- getContainerElement()
+
+### Example 1:
+@Override
+protected WebElement getContainerElement(String container) {
+   return firstNonNull(
+           () -> findElement(By.id(container)),
+           () -> super.getContainerElement(container));
+}
+
+### Example 2:
+@Override
+protected WebElement getElementToRetrieveValue(String place, String container) {
+   return doInContainer(container,
+           () -> firstNonNull(
+                   () -> getElementInRow(place),
+                   () -> super.getElementToRetrieveValue(place, null)));
+}
+
+private getElementInRow(String place) {
+	return findByXPath(
+			".//div[@class='row']/div/text()[contains(normalized(.),'%s:')]/../../div[2]",
+			 place)
+}
