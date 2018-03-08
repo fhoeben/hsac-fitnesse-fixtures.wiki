@@ -57,15 +57,15 @@ protected WebElement getContainerElement(String container) {
 ```
 @Override
 protected WebElement getElementToRetrieveValue(String place, String container) {
-   return doInContainer(container,
-           () -> firstNonNull(
-                   () -> getElementInRow(place),
-                   () -> super.getElementToRetrieveValue(place, null)));
+  return doInContainer(container,
+    () -> firstNonNull(
+      () -> getElementInRow(place),
+      () -> super.getElementToRetrieveValue(place, null)));
 }
 
 private getElementInRow(String place) {
-	return findByXPath(
-			".//div[@class='row']/div/text()[contains(normalized(.),'%s:')]/../../div[2]",
-			 place)
+  return findByXPath(
+    ".//div[@class='row']/div/text()[contains(normalized(.),'%s:')]/../../div[2]",
+    place)
 }
 ```
