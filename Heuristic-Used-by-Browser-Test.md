@@ -34,8 +34,8 @@ _Same as for 'Click'_
  * Legend's text to select fieldset
  * Aria-label (either 'aria-label' attribute value or the text of an element identified by an 'aria-labelledby' attribute)
 
-## Adapted Heuristics
-It is possible to extends the heuristics used by BrowserTest. For this, you need to extends BrowserTest and override one of the following methods:
+## Adapt Heuristics
+It is possible to extend the heuristics used by BrowserTest. For this, you need to extend BrowserTest and override one of the following methods:
 - getElementToClick()
 - getElementToCheckVisibility()
 - getElementToSendValue()
