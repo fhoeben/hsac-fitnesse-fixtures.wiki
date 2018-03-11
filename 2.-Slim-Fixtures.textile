@@ -145,6 +145,8 @@ The main commands/keywords (i.e. public methods) offered by XmlHttpTest are list
 |put _+body+_ to _+url+_                |Sends a PUT containing the specified body to the url.                                                                                                                 |
 |put template to _+url+_              |Sends a PUT to the specified url, determining the body by combining the configured template and values (see 'set value for' and 'template')                           |
 |delete _+url+_                       |Sends a DELETE to the specified url (parameters can be added using 'set value(s) for').                                                                               |
+|delete _+url+_ with _+body+_                                |Sends a DELETE, with the supplied body, to the specified url.                                                                                                                           |
+|delete _+url+_ with template                              |Sends a DELETE to the specified url, determining the body by combining the configured template and values (see 'set value for' and 'template')                                          |
 |clear values                       |Clears the list of name/value pairs to be added to GET requests or template evaluation.                                                                               |
 |clear header values                |Clears the list of HTTP headers to be sent with requests.                                                                                                             |
 |request                            |Returns the last url (including parameters) used for 'get from' or the body used for 'post (template) to'. Intended to be used in combination with the 'show' command.|
@@ -181,6 +183,7 @@ h4. JsonHttpTest
 The commands/keywords added, to those of HttpTest, by JsonHttpTest are listed below.
 
 |post values as json to _+url+_      |Sends a POST containing all values (as JSON properties) to the url.                                                          |
+|delete _+url+_ with values as json                          |Sends a DELETE with a body containing all values (as JSON properties) to the url.                                                                                                              |
 |json path _+expression+_            |Evaluates the (definite) expression against the last response received.                                                      |
 |json path count _+expression+_      |Evaluates the (indefinite) expression against the last response received, counting the number of results.                    |
 |all json path matches _+expression+_|Evaluates the expression against the last response received and returns all results. Intended to be used with 'show' command.|
