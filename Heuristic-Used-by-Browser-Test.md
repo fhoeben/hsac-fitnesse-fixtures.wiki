@@ -47,9 +47,9 @@ It is possible to extend the heuristics used by BrowserTest. For this, you need 
 ```
 @Override
 protected WebElement getContainerElement(String container) {
-   return firstNonNull(
-           () -> findElement(By.id(container)),
-           () -> super.getContainerElement(container));
+  return firstNonNull(
+    () -> findElement(By.id(container)),
+    () -> super.getContainerElement(container));
 }
 ```
 
@@ -63,9 +63,9 @@ protected WebElement getElementToRetrieveValue(String place, String container) {
       () -> super.getElementToRetrieveValue(place, null)));
 }
 
-private getElementInRow(String place) {
+private WebElement getElementInRow(String place) {
   return findByXPath(
     ".//div[@class='row']/div/text()[contains(normalized(.),'%s:')]/../../div[2]",
-    place)
+    place);
 }
 ```
