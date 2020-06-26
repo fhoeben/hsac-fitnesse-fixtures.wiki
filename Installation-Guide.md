@@ -68,7 +68,7 @@ Press the `+` button to add a configuration and select `Maven`.
 In the window that comes up, fill in the fields like this:
 * Name: `FitNesse`
 * Working Directory: fill in your project folder here and this is essential to get right
-* Command line: `clean compile exec:exec`
+* Command line: `clean compile dependency:copy-dependencies exec:exec`
 
 ![FitNesse Configuration](https://github.com/keetron/sample-fitnesse-project/blob/InstallGuide/wiki/FitNesseRoot/Manual/img/FitNesseConfiguration.PNG)
 
