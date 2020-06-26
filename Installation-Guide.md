@@ -70,7 +70,7 @@ In the window that comes up, fill in the fields like this:
 * Working Directory: fill in your project folder here and this is essential to get right
 * Command line: `clean compile dependency:copy-dependencies exec:exec`
 
-![FitNesse Configuration](https://github.com/keetron/sample-fitnesse-project/blob/InstallGuide/wiki/FitNesseRoot/Manual/img/FitNesseConfiguration.PNG)
+![FitNesse Configuration](https://user-images.githubusercontent.com/5467859/85895756-8b4b6280-b7f7-11ea-9837-f0c8bf078169.png)
 
 Now press OK.
 
