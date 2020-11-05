@@ -38,7 +38,7 @@ Partial screenshot of what we see in browser after running the test containing t
 
 !https://cloud.githubusercontent.com/assets/5467859/3121136/316561fa-e759-11e3-9a83-975a7840dd9c.png(Sample of Fitnesse result using script above)!
 
-Up-to-date output can be seen in the "example test report":http://fhoeben.github.io/hsac-fitnesse-fixtures/examples-results/HsacExamples.SlimTests.BrowserTests.ScriptTest.html.
+Up-to-date output of a similar test can be seen in the "example test report":https://gitlab.com/fhoeben/hsac-fitnesse-fixtures/-/jobs/artifacts/master/file/example-results/example-test-4/HsacExamples.SlimTests.BrowserTests.ScriptTest.html?job=example-reports-combine.
 
 h2. Example scenario
 
