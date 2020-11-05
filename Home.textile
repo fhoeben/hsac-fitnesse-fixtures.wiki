@@ -14,7 +14,7 @@ The baseline FitNesse installation offers the following features:
       - "Bootstrap-plus wiki theme":https://github.com/tcnh/fitnesse-bootstrap-plus-theme
       - "Autocomplete responder":https://gitlab.com/praegus/toolchain-fixtures/fitnesse-autocomplete-responder
 # FitNesse installation for fixture developers containing:
-** the fixture base classes (and Selenium drivers for Chrome, Internet Explorer and Firefox),
+** the fixture base classes (and Selenium drivers for Chrome, Edge, Internet Explorer and Firefox),
 ** easy fixture debugging,
 
 h3. To create your own test project
@@ -81,18 +81,18 @@ An additional image is provided to combine multiple test run's results: "hsac/fi
 
 Detailed instructions on how to use the images are provided in each image's description.
 
-h4. Example Reports
+h4. Reports
 
-Example reports for "Windows using a Sauce Labs Selenium driver":http://fhoeben.github.io/hsac-fitnesse-fixtures/examples-results/ and "Linux with Chrome Headless":http://fhoeben.github.io/hsac-fitnesse-fixtures/acceptance-test-results/ are generated in the automated build process of this project.
+The automated build process of this project generates some reports which can give an impression of the reports generated from test runs. The project's "acceptance tests":https://gitlab.com/fhoeben/hsac-fitnesse-fixtures/-/jobs/artifacts/master/file/test-results/index.html?job=reports-combine and "examples":https://gitlab.com/fhoeben/hsac-fitnesse-fixtures/-/jobs/artifacts/master/file/example-results/index.html?job=example-reports-combine both cover multiple runs in a single report. Clicking on a run's name in the 'Overview Pages' table takes you to a single run's test report.
 
 h3. 3. Fixture developer installation
 
 Import this project in your favorite Java IDE (with Maven support).
 
 To start FitNesse: have the IDE execute
- @mvn compile exec:exec@
+ @mvn compile dependency:copy-dependencies exec:exec@
 The port used by FitNesse can be controlled by changing the @fitnesse.port@ property's value in @pom.xml@.
-FitNesse will be available at http://localhost:<fitnesse.port>/ 
+FitNesse will be available at http://localhost:<fitnesse.port>/, example usage of the symbols and fixtures can be seen in http://localhost:<fitnesse.port>/HsacExamples
 
 To debug a fixture used in a FitNesse page: change @@Suite@ annotation's value to contain page name in @nl.hsac.fitnesse.fixture.FixtureDebugTest@, then just debug this test.
 
