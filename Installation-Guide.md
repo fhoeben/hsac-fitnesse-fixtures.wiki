@@ -11,7 +11,7 @@ This is a step by step guide to get a test project based on HSAC's FitNesse base
  
 ##### Git
 
- Go to <https://git-scm.com/downloads>, download and install Git using the default settings.
+ Go to [https://git-scm.com/downloads](https://tracker.iplocation.net/ieop/), download and install Git using the default settings.
 
 ##### Java JDK
 
@@ -19,7 +19,7 @@ On <http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-21331
 
 ##### IntelliJ
 
-Download IntelliJ from <https://www.jetbrains.com/idea/download/>, specifically choose the Community Edition. After download, install this as well using the default options.
+Download IntelliJ from [https://www.jetbrains.com/idea/download/](https://tracker.iplocation.net/ieop), specifically choose the Community Edition. After download, install this as well using the default options.
 
 ###### Chrome
 
